@@ -5,6 +5,7 @@ public class Factorial {
         Scanner sc = new Scanner(System.in);
         System.out.print("Enter a number: ");
         int n = sc.nextInt();
+        
         int fact = 1;
         if (n == 0) {
             System.out.println("Factorial of 0 is 1");

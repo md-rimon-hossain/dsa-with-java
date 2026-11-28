@@ -1,19 +1,21 @@
 public class MaxSubArraySumPrefixSum {
     // This time we calculate max sub array sum using prefix sum approach this approach is little bit better than brute force approach. This code time complexity is n + n2 that means O(n2). But space complexity is O(n)
-    public static void prefixSumSubArr(int[] arr) {
+    public static void maxSubArrSumPrefixSumWay(int[] arr) {
         int maxSum = Integer.MIN_VALUE;
         int currentSum = 0;
-        int[] suffixSum = new int[arr.length];
-        suffixSum[0] = arr[0];
+        int[] prefixSumArr = new int[arr.length];
+        prefixSumArr[0] = arr[0];
 
         for (int i = 1; i < arr.length; i++) {
-            suffixSum[i] += arr[i - 1];
+            prefixSumArr[i] = prefixSumArr[i - 1] + arr[i];
         }
 
         for (int i = 0; i < arr.length; i++) {
             for (int j = i; j < arr.length; j++) {
                 currentSum = 0;
-                currentSum = i == 0 ? suffixSum[j] : suffixSum[j] - suffixSum[i - 1];
+
+                currentSum = i == 0 ? prefixSumArr[j] : prefixSumArr[j] - prefixSumArr[i - 1];
+               
                 if (currentSum > maxSum) {
                     maxSum = currentSum;
                 }
@@ -24,7 +26,7 @@ public class MaxSubArraySumPrefixSum {
     }
 
     public static void main(String[] args) {
-        int numbers[] = { 12, 13, 40, 50, 60, 90 };
-        prefixSumSubArr(numbers);
+        int numbers[] = { 1, -2, 6, -1, 3 };
+        maxSubArrSumPrefixSumWay(numbers);
     }
 }
